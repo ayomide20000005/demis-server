@@ -29,6 +29,24 @@ app.post('/chat', async (req, res) => {
   }
 });
 
+// Demis VS Code extension endpoint
+app.post('/ask', async (req, res) => {
+  try {
+    const { prompt } = req.body;
+
+    const completion = await groq.chat.completions.create({
+      messages: [{ role: 'user', content: prompt }],
+      model: "llama-3.3-70b-versatile",
+      max_tokens: 2048
+    });
+
+    res.json({ result: completion.choices[0].message.content });
+  } catch (error) {
+    console.error("Groq Error:", error);
+    res.status(500).json({ error: "Failed to connect to Groq" });
+  }
+});
+
 app.listen(port, () => {
   console.log(`Demis server running at http://localhost:${port}`);
 });
