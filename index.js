@@ -42,8 +42,8 @@ app.post('/ask', async (req, res) => {
 
     res.json({ result: completion.choices[0].message.content });
   } catch (error) {
-    console.error("Groq Error:", error);
-    res.status(500).json({ error: "Failed to connect to Groq" });
+    console.error("Groq /ask Error:", JSON.stringify(error));
+    res.status(500).json({ error: error.message || error.toString() || 'Unknown error' });
   }
 });
 
